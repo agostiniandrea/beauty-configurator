@@ -3,22 +3,27 @@ name: Test & Lint
 on:
   pull_request:
     types: [opened, synchronize]
+  pull_request_target:
+    types: [opened, synchronize]
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
-permissions:
-  contents: write
-  pull-requests: write
-  issues: read
-
 jobs:
   test-and-lint:
     name: Tests & Lint
     runs-on: ubuntu-latest
-    # Run the job only if the PR is NOT from Dependabot
-    if: ${{ !startsWith(github.actor, 'dependabot') }}
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: read
+    # Human-authored PRs only. Dependabot PRs are handled by the job below:
+    # GitHub forces a read-only GITHUB_TOKEN on an ordinary `pull_request`
+    # event when the actor is dependabot[bot], so the merge step here would
+    # fail for them regardless; `pull_request_target` is the documented way
+    # to get a writable token for a Dependabot-authored PR.
+    if: ${{ github.event_name == 'pull_request' && !startsWith(github.actor, 'dependabot') }}
 
     steps:
       - name: Checkout PR branch
@@ -75,3 +80,87 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh pr merge --squash --delete-branch --auto "${{ github.event.pull_request.number }}" --repo "${{ github.repository }}"
+
+  dependabot-test-and-automerge:
+    name: Tests & Lint (Dependabot)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: read
+    if: ${{ github.event_name == 'pull_request_target' && startsWith(github.actor, 'dependabot') }}
+
+    steps:
+      # Pin to the exact commit SHA (not the mutable branch ref) so a late
+      # push to the Dependabot branch can't slip code into this run after
+      # the write-scoped token has already been granted.
+      - name: Checkout PR head commit
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
+          persist-credentials: false
+
+      - name: Corepack
+        run: corepack enable
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: "yarn"
+
+      - name: Install dependencies
+        run: yarn install --immutable
+
+      - name: Type-check TypeScript
+        run: yarn typecheck
+
+      - name: Run tests
+        run: yarn test
+
+      - name: Run lint
+        run: yarn lint
+
+      - name: Build for Lighthouse
+        run: yarn build
+
+      - name: Start production server
+        run: |
+          yarn start &
+          yarn wait-on http://localhost:3000 --timeout 30000
+
+      - name: Run Lighthouse CI (desktop)
+        run: yarn lhci
+
+      - name: Run Lighthouse CI (mobile)
+        run: yarn lhci:mobile
+
+      - name: Install Playwright browsers
+        run: yarn playwright install chromium --with-deps
+
+      - name: Run E2E tests
+        run: yarn e2e
+        env:
+          CI: true
+
+      - name: Dependabot metadata
+        id: metadata
+        uses: dependabot/fetch-metadata@v2
+        with:
+          github-token: "${{ secrets.GITHUB_TOKEN }}"
+
+      # Only patch/minor bumps auto-merge. Majors always wait for Andrea.
+      - name: Auto-merge PR (patch/minor only)
+        if: ${{ success() && (steps.metadata.outputs.update-type == 'version-update:semver-patch' || steps.metadata.outputs.update-type == 'version-update:semver-minor') }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh pr merge --squash --delete-branch --auto "${{ github.event.pull_request.number }}" --repo "${{ github.repository }}"
+
+      - name: Flag major bump for manual review
+        if: ${{ success() && steps.metadata.outputs.update-type == 'version-update:semver-major' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh pr comment "${{ github.event.pull_request.number }}" --repo "${{ github.repository }}" \
+            --body "Tutti i test sono passati, ma questo è un aggiornamento **major** (${{ steps.metadata.outputs.update-type }}): non viene auto-mergiato, serve revisione manuale."
