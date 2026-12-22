@@ -1750,14 +1750,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@eloqnt/extractor@npm:~0.1.0":
-  version: 0.1.0
-  resolution: "@eloqnt/extractor@npm:0.1.0"
+"@eloqnt/extractor@npm:~0.1.2":
+  version: 0.1.2
+  resolution: "@eloqnt/extractor@npm:0.1.2"
   dependencies:
     "@eloqnt/messages": "npm:~0.1.0"
+    "@eloqnt/swc-plugin-extractor": "npm:4.15.3"
     "@swc/core": "npm:~1.16.0"
-    next-intl-swc-plugin-extractor: "npm:4.15.1"
-  checksum: 10c0/d0379c58b2cd15c12a5f7c123eba6dc8c9dfbbf85392ea85efaa1a6d207f4f12cac6160768b2aabc067cd80ae5b061ac1540f5b454d584f76f97624b3cadbab3
+  checksum: 10c0/39f3697cfdd459cebfaf51c55095eb6f0b512d76cfaf0b8eca35f11e69f9e81800be7a39e7bc610b7fb806e45518995ef8a6979489c176ae86f1f7207ddb332d
   languageName: node
   linkType: hard
 
@@ -1780,6 +1780,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@eloqnt/icu-minify@npm:^4.16.1":
+  version: 4.16.1
+  resolution: "@eloqnt/icu-minify@npm:4.16.1"
+  dependencies:
+    "@formatjs/icu-messageformat-parser": "npm:^3.4.0"
+  checksum: 10c0/2d99d99dc9f6d068beae08c78e10e9bb3f8cde18f6707ffdfed89219e06d32bd488ec8c20965b09a8465a4d8a2a118439a0b9b208d8bbdc470e3ef742e88da80
+  languageName: node
+  linkType: hard
+
 "@eloqnt/messages@npm:~0.1.0":
   version: 0.1.0
   resolution: "@eloqnt/messages@npm:0.1.0"
@@ -1788,6 +1797,13 @@ __metadata:
     "@eloqnt/format-json": "npm:~0.1.1"
     "@eloqnt/format-po": "npm:~0.1.2"
   checksum: 10c0/6bab949b47b2a9e0dbd9a96271d98f35898b67968dc9ca93e15ec6d4332b97f09eedfb1f0f80bf8c8e68946731cd2720e926ca2d43f58a446ae3e1e58d722522
+  languageName: node
+  linkType: hard
+
+"@eloqnt/swc-plugin-extractor@npm:4.15.3":
+  version: 4.15.3
+  resolution: "@eloqnt/swc-plugin-extractor@npm:4.15.3"
+  checksum: 10c0/3e4451297cab9fedd54223491977ec9830ddfa7d42226eda3bc32b3c68f935d12f8b6d3f4b1ba2b86ac55a011c6a5bfa2e11c1c2b7bda95c44224df502abe900
   languageName: node
   linkType: hard
 
@@ -2187,17 +2203,17 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@formatjs/fast-memoize@npm:3.1.6, @formatjs/fast-memoize@npm:^3.1.0":
-  version: 3.1.6
-  resolution: "@formatjs/fast-memoize@npm:3.1.6"
-  checksum: 10c0/6cac8413b09aa4771edd98a52d46a9adc2f02e8bce8756a2abbd1eea2cf977757ffbb4bc1b33b6c17092739cd0c33351dffa0ea58b22e431b9754a34e46fe093
-  languageName: node
-  linkType: hard
-
 "@formatjs/fast-memoize@npm:3.1.8":
   version: 3.1.8
   resolution: "@formatjs/fast-memoize@npm:3.1.8"
   checksum: 10c0/817b0b6541401bffb5d42da4bffbacd465083711aab294eee0af8da9aa8aff7ce3938e39a8267f73afb72c08c0eee8eceb74e0d35df9065edc8ec7fb3f8bbc08
+  languageName: node
+  linkType: hard
+
+"@formatjs/fast-memoize@npm:^3.1.0":
+  version: 3.1.6
+  resolution: "@formatjs/fast-memoize@npm:3.1.6"
+  checksum: 10c0/6cac8413b09aa4771edd98a52d46a9adc2f02e8bce8756a2abbd1eea2cf977757ffbb4bc1b33b6c17092739cd0c33351dffa0ea58b22e431b9754a34e46fe093
   languageName: node
   linkType: hard
 
@@ -2233,12 +2249,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@formatjs/intl-localematcher@npm:^0.8.1":
-  version: 0.8.10
-  resolution: "@formatjs/intl-localematcher@npm:0.8.10"
+"@formatjs/intl-localematcher@npm:^0.10.1":
+  version: 0.10.4
+  resolution: "@formatjs/intl-localematcher@npm:0.10.4"
   dependencies:
-    "@formatjs/fast-memoize": "npm:3.1.6"
-  checksum: 10c0/49a38b45d618de0ce857d62208e41af4c043a90d739a10828cb0a1e57c88c1ad28c27905ce57246ae5aa1c66834276a42665320d8294b01607d0e46b229d4a71
+    "@formatjs/fast-memoize": "npm:3.1.8"
+  checksum: 10c0/ec4e953d303157187763e5ada80c292f947904803a3acb567e6dbeb11515b45ed7c30f12a3efbc6a703abab80faccd670bf10d05b871b316cbedd757277f288d
   languageName: node
   linkType: hard
 
@@ -3147,10 +3163,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@next/env@npm:16.5.2":
-  version: 16.5.2
-  resolution: "@next/env@npm:16.5.2"
-  checksum: 10c0/ead19467f8d05fbf44e9f18a1adbadf3e565b04373e3eb6253b52e4b17c9fe773b2fb4699fae059bb534c66a907c2a4a543284ae11f9e97738c3a7f7be471155
+"@next/env@npm:16.5.3":
+  version: 16.5.3
+  resolution: "@next/env@npm:16.5.3"
+  checksum: 10c0/a8ae88ad8107b78240f859c4d36ab156ce38f8f7b9e1a64c53895d1342f280fd4330c3da3763b2db9fc384888113d9ce84721382134518ee9f4fc71f7ef77c5a
   languageName: node
   linkType: hard
 
@@ -3288,58 +3304,58 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@next/swc-darwin-arm64@npm:16.5.2":
-  version: 16.5.2
-  resolution: "@next/swc-darwin-arm64@npm:16.5.2"
+"@next/swc-darwin-arm64@npm:16.5.3":
+  version: 16.5.3
+  resolution: "@next/swc-darwin-arm64@npm:16.5.3"
   conditions: os=darwin & cpu=arm64
   languageName: node
   linkType: hard
 
-"@next/swc-darwin-x64@npm:16.5.2":
-  version: 16.5.2
-  resolution: "@next/swc-darwin-x64@npm:16.5.2"
+"@next/swc-darwin-x64@npm:16.5.3":
+  version: 16.5.3
+  resolution: "@next/swc-darwin-x64@npm:16.5.3"
   conditions: os=darwin & cpu=x64
   languageName: node
   linkType: hard
 
-"@next/swc-linux-arm64-gnu@npm:16.5.2":
-  version: 16.5.2
-  resolution: "@next/swc-linux-arm64-gnu@npm:16.5.2"
+"@next/swc-linux-arm64-gnu@npm:16.5.3":
+  version: 16.5.3
+  resolution: "@next/swc-linux-arm64-gnu@npm:16.5.3"
   conditions: os=linux & cpu=arm64 & libc=glibc
   languageName: node
   linkType: hard
 
-"@next/swc-linux-arm64-musl@npm:16.5.2":
-  version: 16.5.2
-  resolution: "@next/swc-linux-arm64-musl@npm:16.5.2"
+"@next/swc-linux-arm64-musl@npm:16.5.3":
+  version: 16.5.3
+  resolution: "@next/swc-linux-arm64-musl@npm:16.5.3"
   conditions: os=linux & cpu=arm64 & libc=musl
   languageName: node
   linkType: hard
 
-"@next/swc-linux-x64-gnu@npm:16.5.2":
-  version: 16.5.2
-  resolution: "@next/swc-linux-x64-gnu@npm:16.5.2"
+"@next/swc-linux-x64-gnu@npm:16.5.3":
+  version: 16.5.3
+  resolution: "@next/swc-linux-x64-gnu@npm:16.5.3"
   conditions: os=linux & cpu=x64 & libc=glibc
   languageName: node
   linkType: hard
 
-"@next/swc-linux-x64-musl@npm:16.5.2":
-  version: 16.5.2
-  resolution: "@next/swc-linux-x64-musl@npm:16.5.2"
+"@next/swc-linux-x64-musl@npm:16.5.3":
+  version: 16.5.3
+  resolution: "@next/swc-linux-x64-musl@npm:16.5.3"
   conditions: os=linux & cpu=x64 & libc=musl
   languageName: node
   linkType: hard
 
-"@next/swc-win32-arm64-msvc@npm:16.5.2":
-  version: 16.5.2
-  resolution: "@next/swc-win32-arm64-msvc@npm:16.5.2"
+"@next/swc-win32-arm64-msvc@npm:16.5.3":
+  version: 16.5.3
+  resolution: "@next/swc-win32-arm64-msvc@npm:16.5.3"
   conditions: os=win32 & cpu=arm64
   languageName: node
   linkType: hard
 
-"@next/swc-win32-x64-msvc@npm:16.5.2":
-  version: 16.5.2
-  resolution: "@next/swc-win32-x64-msvc@npm:16.5.2"
+"@next/swc-win32-x64-msvc@npm:16.5.3":
+  version: 16.5.3
+  resolution: "@next/swc-win32-x64-msvc@npm:16.5.3"
   conditions: os=win32 & cpu=x64
   languageName: node
   linkType: hard
@@ -6311,8 +6327,8 @@ __metadata:
     jest: "npm:30.5.2"
     jest-environment-jsdom: "npm:30.5.2"
     jest-styled-components: "npm:7.4.1"
-    next: "npm:16.5.2"
-    next-intl: "npm:^4.16.2"
+    next: "npm:16.5.3"
+    next-intl: "npm:^4.17.4"
     prettier: "npm:^3.10.3"
     qrcode.react: "npm:^4.2.0"
     react: "npm:19.3.1"
@@ -9659,15 +9675,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"icu-minify@npm:^4.15.1, icu-minify@npm:^4.15.3":
-  version: 4.15.3
-  resolution: "icu-minify@npm:4.15.3"
-  dependencies:
-    "@formatjs/icu-messageformat-parser": "npm:^3.4.0"
-  checksum: 10c0/0a61d2e909ebf363724b47b4ee6ece28158089864a19a5e10f1507977832f633993d818eea8a394b65d4b322a19886fd41b46bcd1ec2f9314f07812e93729d48
-  languageName: node
-  linkType: hard
-
 "identity-obj-proxy@npm:^3.0.0":
   version: 3.0.0
   resolution: "identity-obj-proxy@npm:3.0.0"
@@ -11770,29 +11777,19 @@ __metadata:
   languageName: node
   linkType: hard
 
-"next-intl-swc-plugin-extractor@npm:4.15.1":
-  version: 4.15.1
-  resolution: "next-intl-swc-plugin-extractor@npm:4.15.1"
-  checksum: 10c0/b3f104bed3abea6b264aca69e1f8623698b95309012d5d4dd868c984e840c0bfcfa19e296cde9f9d9fdb1f1fc92165988797ac77b79b11c87fce3ee68a7d1f28
-  languageName: node
-  linkType: hard
-
-"next-intl@npm:^4.16.2":
-  version: 4.16.2
-  resolution: "next-intl@npm:4.16.2"
+"next-intl@npm:^4.17.4":
+  version: 4.17.4
+  resolution: "next-intl@npm:4.17.4"
   dependencies:
-    "@eloqnt/config": "npm:~0.1.2"
-    "@eloqnt/extractor": "npm:~0.1.0"
-    "@eloqnt/format-json": "npm:~0.1.1"
-    "@eloqnt/format-po": "npm:~0.1.2"
+    "@eloqnt/extractor": "npm:~0.1.2"
+    "@eloqnt/icu-minify": "npm:^4.16.1"
     "@eloqnt/messages": "npm:~0.1.0"
-    "@formatjs/intl-localematcher": "npm:^0.8.1"
+    "@eloqnt/swc-plugin-extractor": "npm:4.15.3"
+    "@formatjs/intl-localematcher": "npm:^0.10.1"
     "@parcel/watcher": "npm:^2.6.0"
     "@swc/core": "npm:~1.16.0"
-    icu-minify: "npm:^4.15.3"
     negotiator: "npm:^1.0.0"
-    next-intl-swc-plugin-extractor: "npm:4.15.1"
-    use-intl: "npm:^4.15.1"
+    use-intl: "npm:^4.16.2"
   peerDependencies:
     "@types/react": ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
     next: ^12.0.0 || ^13.0.0 || ^14.0.0 || ^15.0.0 || ^16.0.0
@@ -11800,24 +11797,24 @@ __metadata:
   peerDependenciesMeta:
     "@types/react":
       optional: true
-  checksum: 10c0/629e4caa7d59809c09315bcab5df1ee4bd56c3d0a02d4b1842a4e14817abacfd9bb84c8dbf6887e2cf03c0b1726ec6fdfb3ce72db0949b89bf53b6a2d1e0928a
+  checksum: 10c0/16394adfdf7cdef91d0c9b72e5861c73ee1845cf4fdff332b745e6596b49362a8c0312936204b1018a2d9ab232da5b33276cde4045c7b7ea310b71c58b351581
   languageName: node
   linkType: hard
 
-"next@npm:16.5.2":
-  version: 16.5.2
-  resolution: "next@npm:16.5.2"
+"next@npm:16.5.3":
+  version: 16.5.3
+  resolution: "next@npm:16.5.3"
   dependencies:
-    "@next/env": "npm:16.5.2"
+    "@next/env": "npm:16.5.3"
     "@next/safe-image-optimization": "npm:0.0.5"
-    "@next/swc-darwin-arm64": "npm:16.5.2"
-    "@next/swc-darwin-x64": "npm:16.5.2"
-    "@next/swc-linux-arm64-gnu": "npm:16.5.2"
-    "@next/swc-linux-arm64-musl": "npm:16.5.2"
-    "@next/swc-linux-x64-gnu": "npm:16.5.2"
-    "@next/swc-linux-x64-musl": "npm:16.5.2"
-    "@next/swc-win32-arm64-msvc": "npm:16.5.2"
-    "@next/swc-win32-x64-msvc": "npm:16.5.2"
+    "@next/swc-darwin-arm64": "npm:16.5.3"
+    "@next/swc-darwin-x64": "npm:16.5.3"
+    "@next/swc-linux-arm64-gnu": "npm:16.5.3"
+    "@next/swc-linux-arm64-musl": "npm:16.5.3"
+    "@next/swc-linux-x64-gnu": "npm:16.5.3"
+    "@next/swc-linux-x64-musl": "npm:16.5.3"
+    "@next/swc-win32-arm64-msvc": "npm:16.5.3"
+    "@next/swc-win32-x64-msvc": "npm:16.5.3"
     "@swc/helpers": "npm:0.5.24"
     baseline-browser-mapping: "npm:^2.9.19"
     caniuse-lite: "npm:^1.0.30001579"
@@ -11861,7 +11858,7 @@ __metadata:
       optional: true
   bin:
     next: ./dist/bin/next
-  checksum: 10c0/b537f516384a76133ccb2f24e9e8f09b3aa35df71997db77df530b82d1e3615e3edeaf942e82c2f21078c9f4b8cea1c678c5da857811b833bfef207ad20c8d1e
+  checksum: 10c0/3d823faaf3a6a9eea4847386b356ae9290d35595d93599d0152aa4bc8a6e367c9733b9c71acf2ff43a010287fc4578b90548965558cc6979834a4b581e1f7478
   languageName: node
   linkType: hard
 
@@ -15296,13 +15293,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"use-intl@npm:^4.15.1":
-  version: 4.15.1
-  resolution: "use-intl@npm:4.15.1"
+"use-intl@npm:^4.16.2":
+  version: 4.16.2
+  resolution: "use-intl@npm:4.16.2"
   dependencies:
+    "@eloqnt/icu-minify": "npm:^4.16.1"
     "@formatjs/fast-memoize": "npm:^3.1.0"
     "@schummar/icu-type-parser": "npm:1.21.5"
-    icu-minify: "npm:^4.15.1"
     intl-messageformat: "npm:^11.1.0 || ^12.0.0"
   peerDependencies:
     "@types/react": ^17.0.0 || ^18.0.0 || ^19.0.0
@@ -15310,7 +15307,7 @@ __metadata:
   peerDependenciesMeta:
     "@types/react":
       optional: true
-  checksum: 10c0/69df8572f96ca375a47a596ce689f054eddb8ba54c0e2ed5710e694f971f71d92a52b5a18bcd41d35f652bb6e7caaf484350a1f9929ee988e77567f812b1cfc6
+  checksum: 10c0/05d23f68405b9d199bcb4f1712faebe9e3c9a64a9e5b2c0fb26290072e13db5e13a96f0d4d98f28951d06a3b444b7d4ccf629ecb3c761bcdc59505e58f494368
   languageName: node
   linkType: hard
 
