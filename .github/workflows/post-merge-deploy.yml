@@ -1,0 +1,86 @@
+name: Post-merge Deploy
+
+# Starts the right Cloudflare deploy once a PR actually merges — decoupled
+# from the "Test & Lint" workflow on purpose.
+#
+# "Test & Lint" is a REQUIRED status check on `main` (not on `dev`, which has
+# no required checks). That means a PR into `main` cannot merge until the
+# "Test & Lint" job itself finishes — so a step living inside that job can
+# never observe its own PR becoming MERGED: completing that step (one way or
+# another) is a prerequisite for the merge the step is waiting for. Giving it
+# a longer timeout doesn't fix this — it only waits longer before giving up,
+# every single time, for every PR into `main`. (A prior version of this did
+# exactly that: a "Deploy after the merge" step at the end of "Test & Lint",
+# which worked by luck for `dev` — no required checks there, so the merge
+# usually landed while the job was still running — but never once actually
+# fired for a `main` release.)
+#
+# `workflow_run` runs independently of the workflow it watches, so it has no
+# such circularity: once "Test & Lint" reports success, the PR's auto-merge
+# (enabled by that workflow's own "Auto-merge PR" step) just needs GitHub a
+# few seconds to actually process it — confirmed from the one real release
+# this fixed: the check completed and the merge landed 4 seconds later.
+
+on:
+  workflow_run:
+    workflows: ["Test & Lint"]
+    types: [completed]
+
+permissions:
+  actions: write
+  pull-requests: read
+
+jobs:
+  deploy-after-merge:
+    if: github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Find the PR this run was for
+        id: pr
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          # `pull_requests` is populated for same-repo branches (dev, every
+          # release/feature/dependency branch here) — not for fork PRs, but
+          # this repo doesn't take those.
+          number=$(gh api "repos/$REPO/actions/runs/$RUN_ID" --jq '.pull_requests[0].number // empty')
+          echo "number=$number" >> "$GITHUB_OUTPUT"
+          if [ -z "$number" ]; then
+            echo "No associated same-repo PR for this run — nothing to deploy."
+          fi
+
+      - name: Wait for the merge and dispatch the deploy
+        if: steps.pr.outputs.number != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ steps.pr.outputs.number }}
+        run: |
+          state=""
+          base_ref=""
+          # ~3 minutes: generous next to the few seconds this normally takes
+          # now that the step isn't blocking its own PR's required check.
+          for _ in $(seq 1 18); do
+            read -r state base_ref <<<"$(gh pr view "$PR_NUMBER" --repo "$REPO" --json state,baseRefName --jq '[.state, .baseRefName] | @tsv')"
+            [ "$state" = "MERGED" ] && break
+            sleep 10
+          done
+
+          if [ "$state" != "MERGED" ]; then
+            echo "::warning title=Deploy not started::PR #$PR_NUMBER's Test & Lint check succeeded but it still isn't MERGED after 3 minutes (last seen state: $state). Auto-merge may be blocked (e.g. another required check still pending, or it was turned off) — check the PR and dispatch the deploy by hand if needed: gh workflow run cloudflare-deploy.yml --ref main (or cloudflare-staging-deploy.yml --ref dev)."
+            exit 0
+          fi
+
+          case "$base_ref" in
+            dev)
+              gh workflow run cloudflare-staging-deploy.yml --ref dev --repo "$REPO"
+              ;;
+            main)
+              gh workflow run cloudflare-deploy.yml --ref main --repo "$REPO"
+              ;;
+            *)
+              echo "Base branch $base_ref has no deploy."
+              ;;
+          esac
