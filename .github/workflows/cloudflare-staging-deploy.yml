@@ -45,6 +45,12 @@ jobs:
 
       - name: Build
         run: yarn build:vinext
+        env:
+          # Same reasoning as the production workflow: hardcoded because
+          # it's a fixed, public URL, not a secret — staging's own domain,
+          # so its canonical/OG tags and sitemap.xml point at itself
+          # instead of localhost too.
+          NEXT_PUBLIC_SITE_URL: https://beauty-configurator-dev.agostiniandrea.dev
 
       # The deploy command builds with the `staging` mode itself, which is
       # what selects the staging Worker name and domain in cloudflare.config.ts.

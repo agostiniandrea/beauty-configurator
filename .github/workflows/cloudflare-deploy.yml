@@ -48,6 +48,13 @@ jobs:
         env:
           NEXT_PUBLIC_GA_ID: ${{ vars.NEXT_PUBLIC_GA_ID }}
           NEXT_PUBLIC_CLARITY_PROJECT_ID: ${{ vars.NEXT_PUBLIC_CLARITY_PROJECT_ID }}
+          # Hardcoded, not a repo Variable — it's the one fixed, public
+          # production URL, same pattern as personal-website's own
+          # cloudflare-deploy.yml. Unset, this falls back to
+          # http://localhost:3000 (see app/[locale]/layout.tsx, robots.ts,
+          # sitemap.ts), which is what canonical/OG tags and sitemap.xml
+          # were actually serving in production before this fix.
+          NEXT_PUBLIC_SITE_URL: https://beauty-configurator.agostiniandrea.dev
 
       - name: Deploy to Cloudflare
         run: yarn deploy:vinext
