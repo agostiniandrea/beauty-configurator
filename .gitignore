@@ -53,3 +53,6 @@ build-storybook.log
 /test-results/
 /playwright-report/
 /blob-report/
+.cloudflare/
+/dist/
+.vinext/
