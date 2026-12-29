@@ -196,7 +196,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh pr comment "${{ github.event.pull_request.number }}" --repo "${{ github.repository }}" \
-            --body "Tutti i test sono passati, ma questo è un aggiornamento **major** (${{ steps.metadata.outputs.update-type }}): non viene auto-mergiato, serve revisione manuale."
+            --body "All tests passed, but this is a **major** update (${{ steps.metadata.outputs.update-type }}): it does not auto-merge and needs manual review."
 
       # A merge made with GITHUB_TOKEN does not fire `push` workflows (GitHub
       # blocks it to avoid loops), so the deploy that normally follows a merge
