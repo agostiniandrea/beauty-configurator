@@ -45,11 +45,26 @@ jobs:
 
       - name: Build
         run: yarn build:vinext
+        env:
+          # Same reasoning as the production workflow: hardcoded because
+          # it's a fixed, public URL, not a secret — staging's own domain,
+          # so its canonical/OG tags and sitemap.xml point at itself
+          # instead of localhost too.
+          NEXT_PUBLIC_SITE_URL: https://beauty-configurator-dev.agostiniandrea.dev
 
       # The deploy command builds with the `staging` mode itself, which is
       # what selects the staging Worker name and domain in cloudflare.config.ts.
+      #
+      # `yarn deploy:vinext` (vinext-cloudflare's `deploy` command) always
+      # runs its own fresh Vite build internally before deploying (unless
+      # --skip-build is passed, which we don't) — it does NOT reuse the
+      # artifact from the "Build" step above. That means any NEXT_PUBLIC_*
+      # vars only set on "Build" never reach what's actually deployed; they
+      # must be set here too. (The "Build" step is kept as an earlier,
+      # faster fail-fast check before spending time on a Cloudflare deploy.)
       - name: Deploy to Cloudflare staging
         run: yarn deploy:vinext --env staging
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          NEXT_PUBLIC_SITE_URL: https://beauty-configurator-dev.agostiniandrea.dev

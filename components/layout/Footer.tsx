@@ -64,6 +64,37 @@ const DemoNotice = styled.p`
   max-width: 60ch;
 `;
 
+/* Second row: a quiet authorship line, visually separated from the legal
+   row by a hairline rather than extra components. Vertical padding is
+   scaled down ~12.5% from --space-4/--space-5 to keep this row compact
+   relative to the legal row above it; horizontal padding is untouched. */
+const AttributionRow = styled.div`
+  border-top: 1px solid var(--color-border);
+  padding: calc(var(--space-4) * 0.875) var(--space-4) calc(var(--space-5) * 0.875);
+  text-align: center;
+`;
+
+const Attribution = styled.p`
+  font-size: var(--font-size-caption);
+  color: var(--color-text-muted);
+  margin: 0;
+`;
+
+/* Only "Andrea Agostini" within the attribution sentence is a link — color
+   is inherited from the surrounding muted text on purpose, so the
+   underline alone carries the link affordance; hover shifts to the same
+   primary tone FooterLink uses, and keyboard focus gets the sitewide
+   :focus-visible ring from globals.css (no custom outline needed here). */
+const AttributionLink = styled.a`
+  color: inherit;
+  text-decoration: underline;
+  transition: color var(--transition-base);
+
+  &:hover {
+    color: var(--color-text-primary);
+  }
+`;
+
 export default function Footer() {
   const t = useTranslations("footer");
   const year = new Date().getFullYear();
@@ -78,8 +109,20 @@ export default function Footer() {
         <Legal aria-label={t("legalNavLabel")}>
           <FooterLink href="/privacy">{t("privacy")}</FooterLink>
           <FooterLink href="/cookies">{t("cookies")}</FooterLink>
+          <FooterLink href="/accessibility">{t("accessibility")}</FooterLink>
         </Legal>
       </Inner>
+      <AttributionRow>
+        <Attribution>
+          {t.rich("independentProduct", {
+            link: (chunks) => (
+              <AttributionLink href="https://agostiniandrea.dev/?utm_source=beauty-configurator&utm_medium=referral&utm_campaign=footer_attribution">
+                {chunks}
+              </AttributionLink>
+            ),
+          })}
+        </Attribution>
+      </AttributionRow>
     </FooterBar>
   );
 }
