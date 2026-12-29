@@ -13,32 +13,18 @@ describe("Footer", () => {
     expect(screen.getByRole("link", { name: "cookies" })).toHaveAttribute("href", "/cookies");
   });
 
-  it("renders the Green Web and Everyone Is Welcome badges, unmodified and not hotlinked", () => {
+  it("renders the independent-product attribution as plain text, not a link", () => {
     renderWithIntl(<Footer />);
-
-    const greenWebLink = screen.getByRole("link", {
-      name: /This website runs on green hosting/i,
-    });
-    expect(greenWebLink).toHaveAttribute(
-      "href",
-      "https://www.thegreenwebfoundation.org/green-web-check/?url=beauty-configurator.agostiniandrea.dev",
-    );
-    expect(greenWebLink).toHaveAttribute("target", "_blank");
-    expect(greenWebLink).toHaveAttribute("rel", "noopener noreferrer");
-    expect(greenWebLink.querySelector("img")).toHaveAttribute(
-      "src",
-      "/assets/green-hosting-badge.png",
-    );
-
-    const inclusionLink = screen.getByRole("link", { name: "inclusionBadgeAlt" });
-    expect(inclusionLink).toHaveAttribute("href", "https://everyoneiswelcome.club/");
-    expect(inclusionLink.querySelector("img")).toHaveAttribute("src", "/everyone-is-welcome.svg");
+    expect(screen.getByText("independentProduct")).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "independentProduct" })).not.toBeInTheDocument();
   });
 
-  it("credits the author's portfolio", () => {
+  it("no longer renders the green-hosting badge, inclusion badge, or portfolio credit link", () => {
     renderWithIntl(<Footer />);
-    const credit = screen.getByRole("link", { name: "portfolioCredit" });
-    expect(credit).toHaveAttribute("href", "https://agostiniandrea.dev");
-    expect(credit).toHaveAttribute("target", "_blank");
+    expect(
+      screen.queryByRole("link", { name: /This website runs on green hosting/i }),
+    ).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "inclusionBadgeAlt" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "portfolioCredit" })).not.toBeInTheDocument();
   });
 });

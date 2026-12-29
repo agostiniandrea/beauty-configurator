@@ -5,9 +5,6 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import siteConfig from "@/site.config";
 import { mq } from "@/lib/breakpoints";
-import GreenWebBadge from "@/components/layout/GreenWebBadge";
-import EveryoneIsWelcomeBadge from "@/components/layout/EveryoneIsWelcomeBadge";
-import PortfolioCredit from "@/components/layout/PortfolioCredit";
 
 const FooterBar = styled.footer`
   border-top: 1px solid var(--color-border);
@@ -67,13 +64,18 @@ const DemoNotice = styled.p`
   max-width: 60ch;
 `;
 
-const Badges = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-5);
-  flex-wrap: wrap;
-  padding: var(--space-5) var(--space-4) 0;
+/* Second row: a quiet authorship line, visually separated from the legal
+   row by a hairline rather than extra components. */
+const AttributionRow = styled.div`
+  border-top: 1px solid var(--color-border);
+  padding: var(--space-4) var(--space-4) var(--space-5);
+  text-align: center;
+`;
+
+const Attribution = styled.p`
+  font-size: var(--font-size-caption);
+  color: var(--color-text-muted);
+  margin: 0;
 `;
 
 export default function Footer() {
@@ -93,11 +95,9 @@ export default function Footer() {
           <FooterLink href="/accessibility">{t("accessibility")}</FooterLink>
         </Legal>
       </Inner>
-      <Badges>
-        <GreenWebBadge />
-        <EveryoneIsWelcomeBadge />
-      </Badges>
-      <PortfolioCredit />
+      <AttributionRow>
+        <Attribution>{t("independentProduct")}</Attribution>
+      </AttributionRow>
     </FooterBar>
   );
 }

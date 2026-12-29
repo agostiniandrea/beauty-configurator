@@ -94,8 +94,7 @@
     "cookies": "Cookie Policy",
     "demoNotice": "Demo project — studio details shown are placeholders, not a real business.",
     "accessibility": "Accessibility",
-    "inclusionBadgeAlt": "Everyone is welcome here — a statement of values from an independent initiative",
-    "portfolioCredit": "Part of Andrea Agostini's portfolio"
+    "independentProduct": "An independent product by Andrea Agostini."
   },
   "consent": {
     "message": "We use essential tools to run this configurator, and — only with your consent — an optional analytics script to understand how the site is used.",
