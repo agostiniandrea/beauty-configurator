@@ -45,6 +45,9 @@ jobs:
 
       - name: Build
         run: yarn build:vinext
+        env:
+          NEXT_PUBLIC_GA_ID: ${{ vars.NEXT_PUBLIC_GA_ID }}
+          NEXT_PUBLIC_CLARITY_PROJECT_ID: ${{ vars.NEXT_PUBLIC_CLARITY_PROJECT_ID }}
 
       - name: Deploy to Cloudflare
         run: yarn deploy:vinext

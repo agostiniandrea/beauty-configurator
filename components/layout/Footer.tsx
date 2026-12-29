@@ -5,6 +5,9 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import siteConfig from "@/site.config";
 import { mq } from "@/lib/breakpoints";
+import GreenWebBadge from "@/components/layout/GreenWebBadge";
+import EveryoneIsWelcomeBadge from "@/components/layout/EveryoneIsWelcomeBadge";
+import PortfolioCredit from "@/components/layout/PortfolioCredit";
 
 const FooterBar = styled.footer`
   border-top: 1px solid var(--color-border);
@@ -64,6 +67,15 @@ const DemoNotice = styled.p`
   max-width: 60ch;
 `;
 
+const Badges = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-5);
+  flex-wrap: wrap;
+  padding: var(--space-5) var(--space-4) 0;
+`;
+
 export default function Footer() {
   const t = useTranslations("footer");
   const year = new Date().getFullYear();
@@ -78,8 +90,14 @@ export default function Footer() {
         <Legal aria-label={t("legalNavLabel")}>
           <FooterLink href="/privacy">{t("privacy")}</FooterLink>
           <FooterLink href="/cookies">{t("cookies")}</FooterLink>
+          <FooterLink href="/accessibility">{t("accessibility")}</FooterLink>
         </Legal>
       </Inner>
+      <Badges>
+        <GreenWebBadge />
+        <EveryoneIsWelcomeBadge />
+      </Badges>
+      <PortfolioCredit />
     </FooterBar>
   );
 }
