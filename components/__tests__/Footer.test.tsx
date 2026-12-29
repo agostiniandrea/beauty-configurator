@@ -13,13 +13,17 @@ describe("Footer", () => {
     expect(screen.getByRole("link", { name: "cookies" })).toHaveAttribute("href", "/cookies");
   });
 
-  it("renders the independent-product attribution as plain text, not a link", () => {
+  it("links only the author's name within the attribution sentence, with UTM attribution, in the same tab", () => {
     renderWithIntl(<Footer />);
-    expect(screen.getByText("independentProduct")).toBeInTheDocument();
-    expect(screen.queryByRole("link", { name: "independentProduct" })).not.toBeInTheDocument();
+    const link = screen.getByRole("link", { name: "independentProduct" });
+    expect(link).toHaveAttribute(
+      "href",
+      "https://agostiniandrea.dev/?utm_source=beauty-configurator&utm_medium=referral&utm_campaign=footer_attribution",
+    );
+    expect(link).not.toHaveAttribute("target");
   });
 
-  it("no longer renders the green-hosting badge, inclusion badge, or portfolio credit link", () => {
+  it("no longer renders the green-hosting badge, inclusion badge, or the old portfolio-credit link", () => {
     renderWithIntl(<Footer />);
     expect(
       screen.queryByRole("link", { name: /This website runs on green hosting/i }),

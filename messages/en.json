@@ -94,7 +94,7 @@
     "cookies": "Cookie Policy",
     "demoNotice": "Demo project — studio details shown are placeholders, not a real business.",
     "accessibility": "Accessibility",
-    "independentProduct": "An independent product by Andrea Agostini."
+    "independentProduct": "An independent product by <link>Andrea Agostini</link>."
   },
   "consent": {
     "message": "We use essential tools to run this configurator, and — only with your consent — an optional analytics script to understand how the site is used.",
