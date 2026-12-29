@@ -92,7 +92,10 @@
     "legalNavLabel": "Note legali",
     "privacy": "Privacy Policy",
     "cookies": "Cookie Policy",
-    "demoNotice": "Progetto dimostrativo — i dati dello studio sono segnaposto, non un'attività reale."
+    "demoNotice": "Progetto dimostrativo — i dati dello studio sono segnaposto, non un'attività reale.",
+    "accessibility": "Accessibilità",
+    "inclusionBadgeAlt": "Chiunque è benvenuto qui — una dichiarazione di valori di un'iniziativa indipendente",
+    "portfolioCredit": "Parte del portfolio di Andrea Agostini"
   },
   "consent": {
     "message": "Utilizziamo strumenti essenziali per far funzionare il configuratore e, solo con il tuo consenso, uno script di analytics facoltativo per capire come viene usato il sito.",
@@ -155,6 +158,34 @@
         {
           "heading": "Terze parti",
           "body": "Vercel Web Analytics (gestito da Vercel Inc.) è l'unico script di terze parti usato su questo sito, e solo dopo che lo hai accettato. Non utilizziamo cookie pubblicitari, pixel dei social media, né alcun tipo di tracciamento cross-site."
+        }
+      ]
+    },
+    "accessibility": {
+      "title": "Dichiarazione di accessibilità",
+      "updated": "29 dicembre 2026",
+      "updatedLabel": "Ultima verifica",
+      "intro": "Questo progetto dimostrativo punta a funzionare per chiunque, incluse le persone che usano una tastiera, uno screen reader o un telefono. Questa pagina dice cosa è stato verificato davvero, non solo ciò a cui si aspira.",
+      "sections": [
+        {
+          "heading": "Livello di conformità a cui si punta",
+          "body": "Questo progetto punta alle Web Content Accessibility Guidelines (WCAG) 2.2 livello AA. Si tratta di un'autovalutazione: non è stato condotto nessun audit di accessibilità da terze parti."
+        },
+        {
+          "heading": "Come viene verificato",
+          "body": "Ogni modifica viene verificata automaticamente in CI con un audit di accessibilità Lighthouse (basato sulle regole di axe-core), che deve ottenere 100/100 prima di poter essere unito. Viene eseguito su quattro pagine chiave — homepage, uno step del configuratore, il riepilogo dell'ordine e la pagina di completamento — sia su desktop che su mobile."
+        },
+        {
+          "heading": "Cosa non copre",
+          "body": "L'audit automatico viene eseguito solo sulla versione inglese di queste quattro pagine. Le pagine in italiano, e le pagine secondarie come questa, l'Informativa Privacy e la Cookie Policy, non vengono verificate separatamente. Non è stato condotto nessun test manuale con screen reader o solo tastiera, oltre ai pattern di navigazione da tastiera già integrati nel configuratore (liste di opzioni navigabili con le frecce, uno skip link e stati di focus visibili)."
+        },
+        {
+          "heading": "Limiti noti",
+          "body": "Trattandosi di una verifica automatica e su una sola lingua, può non cogliere barriere che un audit manuale o con tecnologie assistive individuerebbe. Se il sito smettesse di superare queste verifiche automatiche, questa dichiarazione verrà corretta o ritirata."
+        },
+        {
+          "heading": "Segnala una barriera",
+          "body": "Se qualcosa in questa demo risulta difficile o impossibile da usare, scrivi a studio@beautyconfigurator.com indicando la pagina e cosa è successo — le barriere reali verranno prese in carico."
         }
       ]
     }
