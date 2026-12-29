@@ -23,12 +23,28 @@ jest.mock("next/font/google", () => ({
   DM_Sans: () => ({ variable: "__font_dm_sans", className: "__font_dm_sans" }),
 }));
 
-// Mock next-intl — translations return the key, locale is "en"
-jest.mock("next-intl", () => ({
-  useTranslations: () => (key: string) => key,
-  useLocale: () => "en",
-  NextIntlClientProvider: ({ children }: { children: React.ReactNode }) => children,
-}));
+// Mock next-intl — translations return the key, locale is "en".
+// t.rich() is given the same treatment: it doesn't parse real <tag> markup
+// (the mock never reads the message files), it just hands the key straight
+// to whichever tag renderer(s) the caller passed, so a component using
+// t.rich("someKey", { link: (chunks) => <a>{chunks}</a> }) still exercises
+// its renderer in tests and can be asserted on by the key's name.
+jest.mock("next-intl", () => {
+  const t = (key: string) => key;
+  t.rich = (
+    key: string,
+    values?: Record<string, (chunks: React.ReactNode) => React.ReactNode>,
+  ): React.ReactNode =>
+    values
+      ? Object.values(values).reduce<React.ReactNode>((chunks, render) => render(chunks), key)
+      : key;
+
+  return {
+    useTranslations: () => t,
+    useLocale: () => "en",
+    NextIntlClientProvider: ({ children }: { children: React.ReactNode }) => children,
+  };
+});
 
 // Mock the locale-aware navigation wrappers (i18n/navigation.ts) — the real
 // createNavigation needs the next-intl request context, unavailable in jsdom.

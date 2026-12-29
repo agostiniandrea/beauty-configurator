@@ -1674,17 +1674,17 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@chromatic-com/storybook@npm:^5.6.1":
-  version: 5.6.1
-  resolution: "@chromatic-com/storybook@npm:5.6.1"
+"@chromatic-com/storybook@npm:^5.6.2":
+  version: 5.6.2
+  resolution: "@chromatic-com/storybook@npm:5.6.2"
   dependencies:
     "@neoconfetti/react": "npm:^1.0.0"
     chromatic: "npm:^18.12.1"
     jsonfile: "npm:^6.1.0"
     strip-ansi: "npm:^7.1.0"
   peerDependencies:
-    storybook: ^0.0.0-0 || ^10.1.0 || ^10.1.0-0 || ^10.2.0-0 || ^10.3.0-0 || ^10.4.0-0 || ^10.5.0-0 || ^10.6.0-0 || ^11.0.0-0 || ^11.1.0-0
-  checksum: 10c0/1a690b867f254fa0f436effb8c1756e49992ae8dc7c3bd6f4529679ab649a6a939e288a86e4714ed569ae6f5a6fd5f48fb1445f6c3dfc0c8c2534e56e6ecd411
+    storybook: ^0.0.0-0 || ^10.1.0 || ^10.1.0-0 || ^10.2.0-0 || ^10.3.0-0 || ^10.4.0-0 || ^10.5.0-0 || ^10.6.0-0 || ^11.0.0-0 || ^11.1.0-0 || ^11.2.0-0 || ^11.5.0-0 || ^11.6.0-0
+  checksum: 10c0/f32134c471abf6bf96ab925848525ed3c2aefd2dc72a27fa633ef69b29b3a127c20656e7f4c5044426db451c593850a4fd44c1b63b271a8d7e4155fac6bd34ec
   languageName: node
   linkType: hard
 
@@ -5928,39 +5928,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@vercel/analytics@npm:^2.0.1":
-  version: 2.0.1
-  resolution: "@vercel/analytics@npm:2.0.1"
-  peerDependencies:
-    "@remix-run/react": ^2
-    "@sveltejs/kit": ^1 || ^2
-    next: ">= 13"
-    nuxt: ">= 3"
-    react: ^18 || ^19 || ^19.0.0-rc
-    svelte: ">= 4"
-    vue: ^3
-    vue-router: ^4
-  peerDependenciesMeta:
-    "@remix-run/react":
-      optional: true
-    "@sveltejs/kit":
-      optional: true
-    next:
-      optional: true
-    nuxt:
-      optional: true
-    react:
-      optional: true
-    svelte:
-      optional: true
-    vue:
-      optional: true
-    vue-router:
-      optional: true
-  checksum: 10c0/c788c03d0f072f6f2be52d3f6f4f0680d2343f0d8765a759a044204223b14a6e14b285d0c5d5d05c0b66d4419746c5b245656ebdc48398328d85d96f1ede982b
-  languageName: node
-  linkType: hard
-
 "@vercel/og@npm:1.0.3":
   version: 1.0.3
   resolution: "@vercel/og@npm:1.0.3"
@@ -6981,7 +6948,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "beauty-configurator@workspace:."
   dependencies:
-    "@chromatic-com/storybook": "npm:^5.6.1"
+    "@chromatic-com/storybook": "npm:^5.6.2"
     "@cloudflare/vite-plugin": "npm:2.2.3"
     "@eslint/js": "npm:^9.39.4"
     "@lhci/cli": "npm:^0.18.0"
@@ -7001,7 +6968,6 @@ __metadata:
     "@types/react": "npm:^19.3.4"
     "@types/react-dom": "npm:19.3.0"
     "@types/styled-components": "npm:^5.1.36"
-    "@vercel/analytics": "npm:^2.0.1"
     "@vinext/cloudflare": "npm:^1.5.1"
     "@vitejs/plugin-react": "npm:^6.4.0"
     "@vitejs/plugin-rsc": "npm:^0.5.41"
@@ -7010,16 +6976,16 @@ __metadata:
     eslint: "npm:^9"
     eslint-config-next: "npm:16.5.3"
     eslint-config-prettier: "npm:^10.2.0"
-    eslint-plugin-jest: "npm:^29.18.2"
+    eslint-plugin-jest: "npm:^29.18.3"
     eslint-plugin-jsx-a11y: "npm:^6.10.2"
     eslint-plugin-storybook: "npm:^10.6.11"
-    globals: "npm:^17.15.0"
+    globals: "npm:^17.15.1"
     identity-obj-proxy: "npm:^3.0.0"
     jest: "npm:30.5.2"
     jest-environment-jsdom: "npm:30.5.2"
     jest-styled-components: "npm:7.4.1"
     next: "npm:16.5.3"
-    next-intl: "npm:^4.17.4"
+    next-intl: "npm:^4.17.5"
     prettier: "npm:^3.10.3"
     qrcode.react: "npm:^4.2.0"
     react: "npm:19.3.1"
@@ -9130,9 +9096,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eslint-plugin-jest@npm:^29.18.2":
-  version: 29.18.2
-  resolution: "eslint-plugin-jest@npm:29.18.2"
+"eslint-plugin-jest@npm:^29.18.3":
+  version: 29.18.3
+  resolution: "eslint-plugin-jest@npm:29.18.3"
   dependencies:
     "@typescript-eslint/utils": "npm:^8.0.0"
   peerDependencies:
@@ -9147,7 +9113,7 @@ __metadata:
       optional: true
     typescript:
       optional: true
-  checksum: 10c0/834c7ff64c6e7bdef8faf42b42ab4ec5266bc3b6ab18844b1718e7366930f8e4ab87a2affbc71fbdb6b6d9a1a813fc4660c30c26427f7a08a99fcac821321b20
+  checksum: 10c0/dc5a921721782b126caa66fe4c783949830cf2f2c15859125bf14248fecd679f2698395cbb6e08f63990f2619cb7aa16ff28cd993b53dfc96b1f98a3239fbc22
   languageName: node
   linkType: hard
 
@@ -10085,10 +10051,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"globals@npm:^17.15.0":
-  version: 17.15.0
-  resolution: "globals@npm:17.15.0"
-  checksum: 10c0/c1999d652518ee87f669ca409cfa136be56eba954a5a88be76c4612bd6aa482746c50a67389904da05e20ca00fe432233989c91fb7724fff3ac26ba4e06eb20e
+"globals@npm:^17.15.1":
+  version: 17.15.1
+  resolution: "globals@npm:17.15.1"
+  checksum: 10c0/6b2c5e6495cfb2fbf22c4e72d0f947a84085868caf06f7dc366f25882324482f1eecccc211a9d75e01d8e6831aae9462fd4e345ae51845d8cb5aa828fc39f753
   languageName: node
   linkType: hard
 
@@ -12673,9 +12639,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"next-intl@npm:^4.17.4":
-  version: 4.17.4
-  resolution: "next-intl@npm:4.17.4"
+"next-intl@npm:^4.17.5":
+  version: 4.17.5
+  resolution: "next-intl@npm:4.17.5"
   dependencies:
     "@eloqnt/extractor": "npm:~0.1.2"
     "@eloqnt/icu-minify": "npm:^4.16.1"
@@ -12693,7 +12659,7 @@ __metadata:
   peerDependenciesMeta:
     "@types/react":
       optional: true
-  checksum: 10c0/16394adfdf7cdef91d0c9b72e5861c73ee1845cf4fdff332b745e6596b49362a8c0312936204b1018a2d9ab232da5b33276cde4045c7b7ea310b71c58b351581
+  checksum: 10c0/84cecfb9ac3103ac522e1f1d1e55fa0b41772f046594d67d18ae4deaa1e81abdb1787f0186423b468b10d81abeb6b5c8222e578cbba26208d24272b0d2824004
   languageName: node
   linkType: hard
 

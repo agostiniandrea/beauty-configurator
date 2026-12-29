@@ -37,7 +37,16 @@ function getServerSnapshot() {
 const Bar = styled.div`
   background: var(--color-surface-alt);
   border-bottom: 1px solid var(--color-border-strong);
-  padding: var(--space-4);
+`;
+
+/* Same 80rem container + spacing tokens as Header's and Footer's own Inner:
+   the banner is a full-bleed strip (Bar), but its content is constrained
+   and centered exactly like the header and main content above/below it,
+   not just centered-as-a-block within the full viewport. */
+const Inner = styled.div`
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: var(--space-3) var(--space-4);
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
@@ -45,7 +54,6 @@ const Bar = styled.div`
   ${mq.md} {
     flex-direction: row;
     align-items: center;
-    justify-content: center;
     gap: var(--space-5);
     padding: var(--space-3) var(--space-6);
   }
@@ -59,6 +67,12 @@ const Message = styled.p`
   text-align: center;
 
   ${mq.md} {
+    /* Grows to fill the row alongside the (flex-shrink: 0) Actions cluster,
+       and min-width: 0 lets it actually wrap instead of forcing the row
+       wider than the container — without this a flex item's default
+       min-width: auto can push Actions out past the available space. */
+    flex: 1 1 auto;
+    min-width: 0;
     text-align: left;
   }
 `;
@@ -110,17 +124,19 @@ export default function ConsentBanner() {
       aria-label={t("message")}
       className="cookie-consent-banner"
     >
-      <Message>
-        {t("message")} <LearnMore href="/cookies">{t("learnMore")}</LearnMore>
-      </Message>
-      <Actions>
-        <Button type="button" onClick={() => writeConsent("rejected")}>
-          {t("reject")}
-        </Button>
-        <Button type="button" $primary onClick={() => writeConsent("accepted")}>
-          {t("accept")}
-        </Button>
-      </Actions>
+      <Inner>
+        <Message>
+          {t("message")} <LearnMore href="/cookies">{t("learnMore")}</LearnMore>
+        </Message>
+        <Actions>
+          <Button type="button" onClick={() => writeConsent("rejected")}>
+            {t("reject")}
+          </Button>
+          <Button type="button" $primary onClick={() => writeConsent("accepted")}>
+            {t("accept")}
+          </Button>
+        </Actions>
+      </Inner>
     </Bar>
   );
 }

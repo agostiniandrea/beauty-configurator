@@ -15,9 +15,7 @@ export default defineConfig(({ mode }) => {
 
   return {
     worker: defineWorker({
-      name: isStaging
-        ? "beauty-configurator-staging"
-        : "beauty-configurator",
+      name: isStaging ? "beauty-configurator-staging" : "beauty-configurator",
       entrypoint: "vinext/server/fetch-handler",
       compatibilityDate: "2026-10-13",
       compatibilityFlags: ["nodejs_compat"],
