@@ -56,8 +56,18 @@ jobs:
           # were actually serving in production before this fix.
           NEXT_PUBLIC_SITE_URL: https://beauty-configurator.agostiniandrea.dev
 
+      # `yarn deploy:vinext` (vinext-cloudflare's `deploy` command) always
+      # runs its own fresh Vite build internally before deploying (unless
+      # --skip-build is passed, which we don't) — it does NOT reuse the
+      # artifact from the "Build" step above. That means any NEXT_PUBLIC_*
+      # vars only set on "Build" never reach what's actually deployed; they
+      # must be set here too. (The "Build" step is kept as an earlier,
+      # faster fail-fast check before spending time on a Cloudflare deploy.)
       - name: Deploy to Cloudflare
         run: yarn deploy:vinext
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          NEXT_PUBLIC_GA_ID: ${{ vars.NEXT_PUBLIC_GA_ID }}
+          NEXT_PUBLIC_CLARITY_PROJECT_ID: ${{ vars.NEXT_PUBLIC_CLARITY_PROJECT_ID }}
+          NEXT_PUBLIC_SITE_URL: https://beauty-configurator.agostiniandrea.dev
