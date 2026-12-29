@@ -30,11 +30,17 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     >
       <body suppressHydrationWarning>
         <StyledComponentsRegistry>{children}</StyledComponentsRegistry>
-        {/* Only on Vercel deployments — locally the insights script 404s and
-            drags the Lighthouse best-practices score down. AnalyticsGate
-            additionally only mounts <Analytics/> once the visitor has
-            accepted it via the cookie-consent banner (see ConsentBanner). */}
-        {process.env.VERCEL === "1" && <AnalyticsGate />}
+        {/* Always rendered — AnalyticsGate gates itself on both the
+            NEXT_PUBLIC_GA_ID/NEXT_PUBLIC_CLARITY_PROJECT_ID env vars being
+            set (only true in the production build, see
+            cloudflare-deploy.yml) and the visitor having accepted analytics
+            via the cookie-consent banner (see ConsentBanner), so it mounts
+            nothing locally or in any environment without those vars. The
+            previous `process.env.VERCEL === "1"` guard was a leftover from
+            the Vercel-hosted @vercel/analytics era: on Cloudflare Workers
+            that variable is never set, so analytics silently never fired
+            in production after the Cloudflare migration. */}
+        <AnalyticsGate />
       </body>
     </html>
   );
