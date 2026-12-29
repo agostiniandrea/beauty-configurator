@@ -124,7 +124,7 @@
         },
         {
           "heading": "Per quanto tempo conserviamo i dati",
-          "body": "Questa applicazione non ha un backend né un database, quindi nessun dato di prenotazione o ordine viene conservato da essa oltre al tuo dispositivo e al tuo account email. La conservazione dei dati di analytics è definita dal fornitore — consulta la documentazione di Vercel per i periodi attuali."
+          "body": "Questa applicazione non ha un backend né un database, quindi nessun dato di prenotazione o ordine viene conservato da essa oltre al tuo dispositivo e al tuo account email. La conservazione dei dati di analytics è definita da ciascun fornitore — consulta la documentazione di Google e Microsoft per i periodi attuali."
         },
         {
           "heading": "I tuoi diritti",
@@ -145,11 +145,11 @@
       "sections": [
         {
           "heading": "Cosa utilizziamo",
-          "body": "Scegliere un look e configurare le opzioni funziona senza alcun cookie. Chiediamo il tuo consenso prima di caricare due cose: uno script di analytics (Vercel Web Analytics) che ci aiuta a capire come i visitatori usano il sito, e una piccola porzione di local storage che ricorda la tua scelta sui cookie, così non te la richiediamo a ogni visita."
+          "body": "Scegliere un look e configurare le opzioni funziona senza alcun cookie. Chiediamo il tuo consenso prima di caricare due cose: due script di analytics (Google Analytics e Microsoft Clarity) che ci aiutano a capire come i visitatori usano il sito, e una piccola porzione di local storage che ricorda la tua scelta sui cookie, così non te la richiediamo a ogni visita."
         },
         {
-          "heading": "Perché chiediamo il consenso anche per analytics \"senza cookie\"",
-          "body": "Vercel Web Analytics non utilizza cookie di tracciamento tradizionali, ma le autorità europee per la protezione dei dati (vedi le Linee guida 2/2023 dell'EDPB) considerano qualsiasi script che memorizza o accede a informazioni sul tuo dispositivo — basato su cookie o meno — soggetto allo stesso requisito di consenso previsto dalle norme ePrivacy. Chiediamo comunque il consenso, invece di affidarci a quell'esenzione."
+          "heading": "Perché chiediamo il consenso",
+          "body": "Google Analytics e Microsoft Clarity utilizzano entrambi cookie e tecnologie simili per riconoscere i visitatori di ritorno, quindi caricarli senza il tuo consenso non sarebbe lecito secondo le norme ePrivacy. Li carichiamo solo dopo che li accetti, tramite il banner descritto qui sotto."
         },
         {
           "heading": "Gestire la tua scelta",
@@ -157,7 +157,7 @@
         },
         {
           "heading": "Terze parti",
-          "body": "Vercel Web Analytics (gestito da Vercel Inc.) è l'unico script di terze parti usato su questo sito, e solo dopo che lo hai accettato. Non utilizziamo cookie pubblicitari, pixel dei social media, né alcun tipo di tracciamento cross-site."
+          "body": "Google Analytics (gestito da Google Ireland Ltd.) e Microsoft Clarity (gestito da Microsoft Ireland Operations Ltd.) sono gli unici script di terze parti usati su questo sito, e solo dopo che li hai accettati. Non utilizziamo cookie pubblicitari, pixel dei social media, né alcun tipo di tracciamento cross-site."
         }
       ]
     },
