@@ -16,8 +16,6 @@ jobs:
       contents: write
       pull-requests: write
       issues: read
-      # To start the deploy workflows after the auto-merge (see the last step).
-      actions: write
     # Human-authored PRs only. Dependabot PRs are handled by the job below,
     # which gets its own elevated GITHUB_TOKEN via the `permissions:` key
     # (see that job's comment for why `pull_request_target` is NOT used).
@@ -76,42 +74,9 @@ jobs:
           else
             gh pr merge --squash --delete-branch --auto "$PR_NUMBER" --repo "$REPO"
           fi
-
-      # A merge made with GITHUB_TOKEN does not fire `push` workflows (GitHub
-      # blocks it to avoid loops), so the deploy that normally follows a merge
-      # into `dev` or `main` would never start. `workflow_dispatch` is the one
-      # event GITHUB_TOKEN is allowed to trigger, so start the deploy here.
-      - name: Deploy after the merge
-        if: success()
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-          BASE_REF: ${{ github.event.pull_request.base.ref }}
-          REPO: ${{ github.repository }}
-        run: |
-          state=""
-          for _ in $(seq 1 36); do
-            state=$(gh pr view "$PR_NUMBER" --repo "$REPO" --json state --jq .state)
-            [ "$state" = "MERGED" ] && break
-            sleep 10
-          done
-
-          if [ "$state" != "MERGED" ]; then
-            echo "PR #$PR_NUMBER is not merged yet: no deploy started. Run it by hand if needed."
-            exit 0
-          fi
-
-          case "$BASE_REF" in
-            dev)
-              gh workflow run cloudflare-staging-deploy.yml --ref dev --repo "$REPO"
-              ;;
-            main)
-              gh workflow run cloudflare-deploy.yml --ref main --repo "$REPO"
-              ;;
-            *)
-              echo "Base branch $BASE_REF has no deploy."
-              ;;
-          esac
+      # The deploy that follows a merge into `dev` or `main` is started by
+      # post-merge-deploy.yml instead of a step here — see that file's
+      # top comment for why it can't live in this job.
 
   dependabot-test-and-automerge:
     name: Tests & Lint (Dependabot)
@@ -120,7 +85,6 @@ jobs:
       contents: write
       pull-requests: write
       issues: read
-      actions: write
     # Dependabot PRs are opened from a branch in this same repo, but GitHub
     # still treats them like fork PRs for token purposes: a plain
     # `pull_request` run normally gets a read-only GITHUB_TOKEN when the
@@ -197,39 +161,6 @@ jobs:
         run: |
           gh pr comment "${{ github.event.pull_request.number }}" --repo "${{ github.repository }}" \
             --body "All tests passed, but this is a **major** update (${{ steps.metadata.outputs.update-type }}): it does not auto-merge and needs manual review."
-
-      # A merge made with GITHUB_TOKEN does not fire `push` workflows (GitHub
-      # blocks it to avoid loops), so the deploy that normally follows a merge
-      # into `dev` or `main` would never start. `workflow_dispatch` is the one
-      # event GITHUB_TOKEN is allowed to trigger, so start the deploy here.
-      - name: Deploy after the merge
-        if: ${{ success() && (steps.metadata.outputs.update-type == 'version-update:semver-patch' || steps.metadata.outputs.update-type == 'version-update:semver-minor') }}
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-          BASE_REF: ${{ github.event.pull_request.base.ref }}
-          REPO: ${{ github.repository }}
-        run: |
-          state=""
-          for _ in $(seq 1 36); do
-            state=$(gh pr view "$PR_NUMBER" --repo "$REPO" --json state --jq .state)
-            [ "$state" = "MERGED" ] && break
-            sleep 10
-          done
-
-          if [ "$state" != "MERGED" ]; then
-            echo "PR #$PR_NUMBER is not merged yet: no deploy started. Run it by hand if needed."
-            exit 0
-          fi
-
-          case "$BASE_REF" in
-            dev)
-              gh workflow run cloudflare-staging-deploy.yml --ref dev --repo "$REPO"
-              ;;
-            main)
-              gh workflow run cloudflare-deploy.yml --ref main --repo "$REPO"
-              ;;
-            *)
-              echo "Base branch $BASE_REF has no deploy."
-              ;;
-          esac
+      # The deploy that follows a merge into `dev` or `main` is started by
+      # post-merge-deploy.yml instead of a step here — see that file's
+      # top comment for why it can't live in this job.
