@@ -1,3 +1,10 @@
+# Dependabot opens its version-update PRs against `dev`, never `main`: every
+# change goes through `dev` and staging first, then ships with a release PR
+# (same reasoning as personal-website's dependabot.yml). Dependabot reads
+# this file from the default branch, so this takes effect once it has been
+# released to `main`; security updates always target the default branch
+# regardless of `target-branch`, and `dev` is realigned after those.
+#
 # Every ecosystem below only proposes minor and patch updates: a major bump
 # is far more likely to break the build than a minor/patch one, and the
 # auto-merge CI job already only auto-merges minor/patch anyway, so a
@@ -11,6 +18,7 @@ updates:
   # `yarn.lock` and works with this project's Yarn 4.
   - package-ecosystem: npm
     directory: /
+    target-branch: dev
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
@@ -28,6 +36,7 @@ updates:
 
   - package-ecosystem: github-actions
     directory: /
+    target-branch: dev
     schedule:
       interval: weekly
     commit-message:

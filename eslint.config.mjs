@@ -16,6 +16,7 @@ const config = [
     ignores: [
       ".yarn/",
       ".next/",
+      ".cloudflare/",
       "node_modules/",
       "coverage/",
       "storybook-static/",

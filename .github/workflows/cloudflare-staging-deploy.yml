@@ -1,0 +1,55 @@
+name: Cloudflare Staging Deploy
+
+# Deploys the `dev` branch to the staging Worker
+# (beauty-configurator-dev.agostiniandrea.dev) on every push, so what is
+# merged into `dev` can be checked on the real Workers runtime before a
+# release. Production is deployed by `Cloudflare Deploy`. Same pattern as
+# personal-website's Cloudflare Staging Deploy workflow.
+#
+# A merge made by the Auto-merge job (GITHUB_TOKEN) does not fire `push`
+# workflows, so that job starts this workflow with `workflow_dispatch` instead.
+
+on:
+  push:
+    branches: [dev]
+  workflow_dispatch:
+
+concurrency:
+  group: cloudflare-staging-deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Build & deploy staging
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Corepack
+        run: corepack enable
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: "yarn"
+
+      - name: Install dependencies
+        run: yarn install --immutable
+
+      - name: Build
+        run: yarn build:vinext
+
+      # The deploy command builds with the `staging` mode itself, which is
+      # what selects the staging Worker name and domain in cloudflare.config.ts.
+      - name: Deploy to Cloudflare staging
+        run: yarn deploy:vinext --env staging
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
